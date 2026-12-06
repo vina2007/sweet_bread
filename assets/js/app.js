@@ -208,17 +208,45 @@ function animateProductToCart(button) {
   orderForm?.addEventListener('submit', e => {
     e.preventDefault();
 
-    if (!orderForm.reportValidity()) return;
+    
+if (!orderForm.checkValidity()) {
+  orderForm.reportValidity();
 
-    const button = orderForm.querySelector('button[type=submit]');
-    const old = button.innerHTML;
+  const invalidField = orderForm.querySelector(':invalid');
 
-    button.disabled = true;
+  if (invalidField) {
+    invalidField.classList.remove('field-shake');
 
-    button.innerHTML = `
-      <span class="spinner" aria-hidden="true"></span>
-      Memproses...
-    `;
+    void invalidField.offsetWidth;
+
+    invalidField.classList.add('field-shake');
+
+    invalidField.addEventListener('animationend', () => {
+      invalidField.classList.remove('field-shake');
+    }, { once: true });
+
+    invalidField.focus();
+  }
+
+  let errorMessage = orderForm.querySelector('.form-error');
+
+  if (!errorMessage) {
+    errorMessage = document.createElement('p');
+    errorMessage.className = 'form-error';
+    errorMessage.setAttribute('role', 'alert');
+
+    orderForm.querySelector('.content-title')
+      .after(errorMessage);
+  }
+
+  errorMessage.textContent =
+    'Mohon periksa kembali data pesanan. Masih ada bagian yang belum diisi dengan benar.';
+
+  return;
+}
+
+orderForm.querySelector('.form-error')?.remove();
+
 
     setTimeout(() => {
 
