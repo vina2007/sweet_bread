@@ -1,0 +1,196 @@
+
+const money = n => new Intl.NumberFormat('id-ID', {
+  style: 'currency',
+  currency: 'IDR',
+  maximumFractionDigits: 0
+}).format(n);
+
+function getCart() {
+  try {
+    return JSON.parse(localStorage.getItem('sweetBreadCart') || '[]');
+  } catch {
+    return [];
+  }
+}
+
+function saveCart(cart) {
+  localStorage.setItem('sweetBreadCart', JSON.stringify(cart));
+  updateCartCount();
+}
+
+function updateCartCount() {
+  const count = getCart().reduce((sum, item) => sum + item.qty, 0);
+
+  document.querySelectorAll('[data-cart-count]').forEach(el => {
+    el.textContent = count;
+  });
+}
+
+function showToast(message) {
+  let toast = document.querySelector('.toast');
+
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.setAttribute('role', 'status');
+    document.body.appendChild(toast);
+  }
+
+  toast.textContent = message;
+  toast.classList.add('show');
+
+  clearTimeout(window.toastTimer);
+
+  window.toastTimer = setTimeout(() => {
+    toast.classList.remove('show');
+  }, 2600);
+}
+
+function addToCart(name, price) {
+  const cart = getCart();
+  const found = cart.find(item => item.name === name);
+
+  if (found) {
+    found.qty += 1;
+  } else {
+    cart.push({
+      name,
+      price,
+      qty: 1
+    });
+  }
+
+  saveCart(cart);
+  showToast(`${name} ditambahkan ke keranjang.`);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+
+  updateCartCount();
+
+  // MENU NAVBAR MOBILE
+  const toggle = document.querySelector('.menu-toggle');
+  const nav = document.querySelector('.nav-links');
+
+  toggle?.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+
+  // TAMBAH PRODUK KE KERANJANG
+  document.querySelectorAll('[data-add]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      addToCart(
+        btn.dataset.add,
+        Number(btn.dataset.price)
+      );
+    });
+  });
+
+  // FILTER KATEGORI PRODUK
+  document.querySelectorAll('[data-filter]').forEach(btn => {
+    btn.addEventListener('click', () => {
+
+      document.querySelectorAll('[data-filter]').forEach(b => {
+        b.classList.remove('active');
+      });
+
+      btn.classList.add('active');
+
+      const term = btn.dataset.filter;
+
+      document.querySelectorAll('[data-category]').forEach(card => {
+        card.hidden = term !== 'all' && card.dataset.category !== term;
+      });
+
+    });
+  });
+
+  // HITUNG TOTAL PEMESANAN
+  const productSelect = document.querySelector('#product');
+  const qtyInput = document.querySelector('#quantity');
+  const totalEl = document.querySelector('[data-order-total]');
+
+  function updateTotal() {
+    if (!productSelect || !totalEl) return;
+
+    const price = Number(
+      productSelect.selectedOptions[0]?.dataset.price || 0
+    );
+
+    const qty = Math.max(1, Number(qtyInput.value) || 1);
+
+    totalEl.textContent = money(price * qty);
+  }
+
+  productSelect?.addEventListener('change', updateTotal);
+  qtyInput?.addEventListener('input', updateTotal);
+
+  updateTotal();
+
+  // FORM PEMESANAN
+  const orderForm = document.querySelector('#order-form');
+
+  orderForm?.addEventListener('submit', e => {
+    e.preventDefault();
+
+    if (!orderForm.reportValidity()) return;
+
+    const button = orderForm.querySelector('button[type=submit]');
+    const old = button.innerHTML;
+
+    button.disabled = true;
+
+    button.innerHTML = `
+      <span class="spinner" aria-hidden="true"></span>
+      Memproses...
+    `;
+
+    setTimeout(() => {
+
+      const name = orderForm.querySelector('#customer-name').value.trim();
+
+      const product = productSelect.selectedOptions[0].textContent;
+
+      const qty = Math.max(1, Number(qtyInput.value) || 1);
+
+      document.querySelector('[data-success-name]').textContent = name;
+
+      document.querySelector('[data-success-order]').textContent =
+        `${qty} × ${product}`;
+
+      document.querySelector('.modal-backdrop').classList.add('show');
+
+      button.disabled = false;
+      button.innerHTML = old;
+
+      localStorage.removeItem('sweetBreadCart');
+      updateCartCount();
+
+      orderForm.reset();
+      updateTotal();
+
+    }, 850);
+  });
+
+  // TUTUP MODAL PEMESANAN
+  document.querySelector('[data-close-modal]')?.addEventListener('click', () => {
+    document.querySelector('.modal-backdrop').classList.remove('show');
+  });
+
+  // FORM KONTAK
+  const contactForm = document.querySelector('#contact-form');
+
+  contactForm?.addEventListener('submit', e => {
+    e.preventDefault();
+
+    if (!contactForm.reportValidity()) return;
+
+    contactForm.reset();
+
+    showToast(
+      'Pesan berhasil disiapkan. Terima kasih sudah menghubungi kami!'
+    );
+  });
+
+});
