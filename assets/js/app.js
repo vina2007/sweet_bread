@@ -18,8 +18,23 @@ function saveCart(cart) {
   updateCartCount();
 }
 
-function updateCartCount() {
+
+function updateCartCount(animate = false) {
   const count = getCart().reduce((sum, item) => sum + item.qty, 0);
+
+  document.querySelectorAll('[data-cart-count]').forEach(el => {
+    el.textContent = count;
+
+    if (animate) {
+      el.classList.remove('bump');
+
+      void el.offsetWidth;
+
+      el.classList.add('bump');
+    }
+  });
+}
+
 
   document.querySelectorAll('[data-cart-count]').forEach(el => {
     el.textContent = count;
@@ -224,7 +239,7 @@ function animateProductToCart(button) {
       button.innerHTML = old;
 
       localStorage.removeItem('sweetBreadCart');
-      updateCartCount();
+      updateCartCount(true);
 
       orderForm.reset();
       updateTotal();
