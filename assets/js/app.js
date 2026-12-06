@@ -81,6 +81,55 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('[data-add]').forEach(btn => {
     btn.addEventListener('click', () => {
       addToCart(
+        
+function animateProductToCart(button) {
+  const image = button.closest('.product-card')?.querySelector('.product-image');
+  const cart = document.querySelector('.cart-link');
+
+  if (!image || !cart) return;
+
+  const imageRect = image.getBoundingClientRect();
+  const cartRect = cart.getBoundingClientRect();
+
+  const flyingImage = image.cloneNode(true);
+
+  flyingImage.style.position = 'fixed';
+  flyingImage.style.left = `${imageRect.left}px`;
+  flyingImage.style.top = `${imageRect.top}px`;
+  flyingImage.style.width = `${imageRect.width}px`;
+  flyingImage.style.height = `${imageRect.height}px`;
+  flyingImage.style.objectFit = 'cover';
+  flyingImage.style.borderRadius = '14px';
+  flyingImage.style.zIndex = '9999';
+  flyingImage.style.pointerEvents = 'none';
+
+  document.body.appendChild(flyingImage);
+
+  const x = cartRect.left + cartRect.width / 2 - imageRect.left;
+  const y = cartRect.top + cartRect.height / 2 - imageRect.top;
+
+  const animation = flyingImage.animate([
+    {
+      transform: 'translate(0, 0) scale(1)',
+      opacity: 1
+    },
+    {
+      transform: `translate(${x * 0.5}px, ${y * 0.5 - 90}px) scale(.7)`,
+      opacity: 0.9,
+      offset: 0.55
+    },
+    {
+      transform: `translate(${x}px, ${y}px) scale(.1)`,
+      opacity: 0
+    }
+  ], {
+    duration: 650,
+    easing: 'cubic-bezier(.2,.8,.3,1)'
+  });
+
+  animation.onfinish = () => flyingImage.remove();
+}
+
         btn.dataset.add,
         Number(btn.dataset.price)
       );
