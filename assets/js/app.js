@@ -77,9 +77,19 @@ document.addEventListener('DOMContentLoaded', () => {
     toggle.setAttribute('aria-expanded', String(open));
   });
 
+  
   // TAMBAH PRODUK KE KERANJANG
   document.querySelectorAll('[data-add]').forEach(btn => {
     btn.addEventListener('click', () => {
+      animateProductToCart(btn);
+
+      addToCart(
+        btn.dataset.add,
+        Number(btn.dataset.price)
+      );
+    });
+  });
+
       addToCart(
         
 function animateProductToCart(button) {
