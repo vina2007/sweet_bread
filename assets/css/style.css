@@ -1212,3 +1212,78 @@ button, a {
     animation: none !important;
   }
 }
+
+
+/* =================================
+   ANIMASI TAMBAHAN SWEET BREAD
+================================= */
+
+/* Secondary action: angka keranjang memantul */
+.cart-count.bump {
+  animation: cart-bounce .45s ease;
+}
+
+@keyframes cart-bounce {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.4);
+  }
+  65% {
+    transform: scale(.85);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Exaggeration: kolom input bergetar */
+.field-shake {
+  animation: field-shake .35s ease;
+  border-color: #c94b40 !important;
+}
+
+@keyframes field-shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  20%, 60% {
+    transform: translateX(-7px);
+  }
+  40%, 80% {
+    transform: translateX(7px);
+  }
+}
+
+/* Feedback: pesan kesalahan */
+.form-error {
+  color: #b83b32;
+  background: #fff0ed;
+  border: 1px solid #f2c2ba;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 18px;
+  font-size: .9rem;
+}
+
+/* Staging: latar modal lebih redup */
+.modal-backdrop {
+  background: rgba(35, 23, 18, .68);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+/* Gerakan masuk modal */
+.success-modal {
+  transform-origin: center;
+}
+
+/* Aksesibilitas: hormati pengaturan reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .cart-count.bump,
+  .field-shake,
+  .success-modal {
+    animation: none !important;
+  }
+}
