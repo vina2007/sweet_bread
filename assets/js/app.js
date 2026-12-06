@@ -81,7 +81,7 @@ function addToCart(name, price) {
 
 document.addEventListener('DOMContentLoaded', () => {
 
-  updateCartCount();
+  updateCartCount(true);
 
   // MENU NAVBAR MOBILE
   const toggle = document.querySelector('.menu-toggle');
