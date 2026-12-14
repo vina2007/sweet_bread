@@ -1313,3 +1313,21 @@ button, a {
     transform: translateY(0) scale(1);
   }
 }
+
+/* =================================
+   FOLLOW THROUGH
+================================= */
+
+.product-card .badge-soft {
+  display: inline-block;
+  transition: transform .35s cubic-bezier(.2,.8,.2,1);
+}
+
+.product-card:hover .badge-soft {
+  transform: translateY(-3px) rotate(2deg);
+  transition-delay: .12s;
+}
+
+.product-card:not(:hover) .badge-soft {
+  transition-delay: 0s;
+}
