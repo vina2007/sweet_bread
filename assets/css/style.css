@@ -1287,3 +1287,29 @@ button, a {
     animation: none !important;
   }
 }
+
+/* =================================
+   12 PRINCIPLES - ANTICIPATION
+================================= */
+
+.cart-link.anticipate {
+  animation: cart-anticipation .35s ease;
+}
+
+@keyframes cart-anticipation {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+
+  40% {
+    transform: translateY(-4px) scale(1.06);
+  }
+
+  70% {
+    transform: translateY(1px) scale(.98);
+  }
+
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
