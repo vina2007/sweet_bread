@@ -173,6 +173,27 @@ document.addEventListener('DOMContentLoaded', () => {
     toggle.setAttribute('aria-expanded', String(open));
   });
 
+  // ANTICIPATION: ISYARAT SEBELUM PRODUK DITAMBAHKAN
+const cartLink = document.querySelector('.cart-link');
+
+document.querySelectorAll('[data-add]').forEach(button => {
+  button.addEventListener('pointerenter', () => {
+    if (!cartLink) return;
+
+    cartLink.classList.remove('anticipate');
+    void cartLink.offsetWidth;
+    cartLink.classList.add('anticipate');
+  });
+
+  button.addEventListener('focus', () => {
+    if (!cartLink) return;
+
+    cartLink.classList.remove('anticipate');
+    void cartLink.offsetWidth;
+    cartLink.classList.add('anticipate');
+  });
+});
+  
   // TAMBAH PRODUK KE KERANJANG
   document.querySelectorAll('[data-add]').forEach(button => {
     button.addEventListener('click', () => {
