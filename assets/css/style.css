@@ -1331,3 +1331,47 @@ button, a {
 .product-card:not(:hover) .badge-soft {
   transition-delay: 0s;
 }
+
+/* =================================
+   SOLID DRAWING
+================================= */
+
+.product-card {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid #e3d2c3;
+  box-shadow:
+    0 3px 8px rgba(71, 41, 31, .05),
+    0 12px 25px rgba(71, 41, 31, .06);
+}
+
+.product-image-wrap {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    145deg,
+    #f8eadc,
+    #ead3bf
+  );
+}
+
+.product-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-card:hover {
+  box-shadow:
+    0 8px 18px rgba(71, 41, 31, .08),
+    0 20px 35px rgba(71, 41, 31, .13);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cart-link.anticipate,
+  .product-card .badge-soft {
+    animation: none !important;
+    transition: none !important;
+  }
+}
