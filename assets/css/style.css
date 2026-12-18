@@ -1375,3 +1375,53 @@ button, a {
     transition: none !important;
   }
 }
+
+
+/* VIDEO SWEET BREAD */
+.video-section {
+    padding-top: 70px;
+    padding-bottom: 70px;
+}
+
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.video-card {
+    background: #fff;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.video-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+.video-card video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: #eee;
+}
+
+.video-card h3 {
+    margin: 18px 20px 8px;
+}
+
+.video-card p {
+    margin: 0 20px 20px;
+    color: #777;
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    .video-grid {
+        grid-template-columns: 1fr;
+    }
+}
